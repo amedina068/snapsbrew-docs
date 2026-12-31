@@ -138,6 +138,7 @@ Each endpoint with a bearer token can return `401`, `403` and `429`. The page of
 
 | Status | When | Body |
 |---|---|---|
+| `400` | The body is not a valid JSON object. The server changed nothing. | `{"message": "...", "code": "invalid_json"}` |
 | `401` | The token is missing, wrong, revoked or belongs to a deactivated user. | `{"message": "Unauthenticated."}` |
 | `403` | The token has no `api_requests` ability. | `{"message": "Invalid ability provided."}` |
 | `403` | A policy refuses the action, for example a template write from an account that is not a `customer` or an `admin`. | `{"message": "This action is unauthorized."}` |
