@@ -93,6 +93,7 @@ For the full catalog, call [`GET /v1/guides/variant-properties`](guides.md#list-
   "webhook_url": null,
   "completed_at": "2026-05-01T12:00:03Z",
   "last_error": null,
+  "warnings": [],
   "variants": [],
   "template_id": "141e8454-8aa1-420a-bd0b-18a85ba949a2",
   "template_title": "Launch card",
@@ -118,10 +119,32 @@ A request with `collection_id` returns a list of snap objects, one for each temp
 | `webhook_url` | string or null | The webhook address. |
 | `completed_at` | datetime or null | The time when the render finished. |
 | `last_error` | string or null | A fixed code for a failure: `render_failed`, or a webhook code (`webhook_redirect_refused`, `webhook_unreachable`, `webhook_http_<status>`). It never holds the message of the renderer. The log of the instance keeps that message. |
+| `warnings` | array | The problems that did not stop the render. It is an empty list when there are none. See [Warnings](#warnings). |
 | `variants` | array or null | The variants that the render used. |
 | `template_id` | string or null | The UUID of the template. It is `null` for a snap from an inline MCP design. |
 | `template_title` | string or null | The title of the template. |
 | `created_at` | datetime | The creation time. |
+
+### Warnings
+
+A snap with a warning is complete, but its image can be different from the image that you expect. Read `warnings` before you publish the image.
+
+| `code` | Other fields | Meaning |
+|---|---|---|
+| `font_unavailable` | `family`, `message` | The server could not load the font. The image can show a fallback font. |
+| `layer_not_found` | `layer`, `message` | A variant names a layer that the template does not have. The variant changed nothing, so the image can show the example content of the template. |
+
+```json
+"warnings": [
+  {
+    "code": "layer_not_found",
+    "layer": "headlin",
+    "message": "The template has no layer with the name \"headlin\". This variant changed nothing, and the image can show the example content of the template. Correct the name, then create the snap again."
+  }
+]
+```
+
+A wrong layer name does not change the status code. The response is still `201`, or `202` for an async snap.
 
 ### Response headers
 

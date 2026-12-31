@@ -68,6 +68,8 @@ The response is always `202`. The items render in the background. The API render
 | `transparent` | boolean | No | Not with `jpeg` | A transparent background for each item. |
 | `idempotency_key` | string | No | Maximum 191 characters. Letters, digits, `_` and `-`. | A key for a safe retry. |
 
+An item with no field (`{}`) is valid. It gives one snap with the content of the template. An item that is not an object returns `422` and creates nothing.
+
 `type`, `format` and `transparent` apply to each item. If an item needs a different format, put it in a different batch.
 
 More than 100 items returns `422` and creates nothing. The instance never cuts the list.
@@ -117,14 +119,15 @@ Returns the counts and each item. Read the batch every 5 seconds or so. Stop whe
   "canceled": 0,
   "status_url": "https://snapsbrew.example/api/v1/snaps/batches/7c1f2a9e-0b44-4a1e-9f2b-5d3c8e1a7b60",
   "items": [
-    {"id": "9f1c2d3e", "identifier": "row-1", "status": "completed", "media_url": "https://snapsbrew.example/storage/snaps/9f1c2d3e.png", "last_error": null},
-    {"id": "4b8a7c6d", "identifier": "row-2", "status": "failed", "media_url": null, "last_error": "render_failed"}
+    {"id": "9f1c2d3e", "identifier": "row-1", "status": "completed", "media_url": "https://snapsbrew.example/storage/snaps/9f1c2d3e.png", "last_error": null, "warnings": []},
+    {"id": "4b8a7c6d", "identifier": "row-2", "status": "failed", "media_url": null, "last_error": "render_failed", "warnings": []}
   ]
 }
 ```
 
 - `media_url` has a value only on an item with status `completed`. On a `pending`, `processing`, `failed` or `canceled` item it is `null`, never an empty string. The [snap object](snaps.md#the-snap-object) is different: a snap with no file has an empty string (`""`).
 - `last_error` is a fixed code, the same as `last_error` of a [snap](snaps.md#the-snap-object). It never holds the message of the renderer.
+- `warnings` is the same list as [`warnings` of a snap](snaps.md#warnings). It names each layer that the template does not have.
 - A batch of another company returns `404`, the same as a batch that does not exist.
 
 `404` returns `{"message": "No batch with that id exists in your account."}`.
@@ -160,9 +163,9 @@ You cannot undo a cancel or continue a canceled batch. Start a new batch for the
   "canceled": 2,
   "status_url": "https://snapsbrew.example/api/v1/snaps/batches/7c1f2a9e-0b44-4a1e-9f2b-5d3c8e1a7b60",
   "items": [
-    {"id": "9f1c2d3e", "identifier": "row-1", "status": "completed", "media_url": "https://snapsbrew.example/storage/snaps/9f1c2d3e.png", "last_error": null},
-    {"id": "4b8a7c6d", "identifier": "row-2", "status": "canceled", "media_url": null, "last_error": null},
-    {"id": "2e5f9a1b", "identifier": "row-3", "status": "canceled", "media_url": null, "last_error": null}
+    {"id": "9f1c2d3e", "identifier": "row-1", "status": "completed", "media_url": "https://snapsbrew.example/storage/snaps/9f1c2d3e.png", "last_error": null, "warnings": []},
+    {"id": "4b8a7c6d", "identifier": "row-2", "status": "canceled", "media_url": null, "last_error": null, "warnings": []},
+    {"id": "2e5f9a1b", "identifier": "row-3", "status": "canceled", "media_url": null, "last_error": null, "warnings": []}
   ]
 }
 ```

@@ -98,7 +98,7 @@ Replaces all tags of a template with the tags that you send. To remove all tags,
 
 | Field | Type | Required | Rules | Description |
 |---|---|---|---|---|
-| `tag_ids` | integer array | No | An array | The tag IDs. They replace the current tags. |
+| `tag_ids` | integer array | Yes | An array. It can be empty. | The tag IDs. They replace the current tags. |
 | `tag_ids.*` | integer | No | A tag ID of your company | One tag ID. |
 
 `200` returns a message and the tags of the template. This body has no `data` key.
@@ -116,6 +116,8 @@ Replaces all tags of a template with the tags that you send. To remove all tags,
 |---|---|
 | `404` | The template is not in your company. The body is `{"message": "Not Found"}`. |
 | `422` | A tag ID does not exist in your company. The message is under `errors.tag_ids.0`, with the index of the wrong ID. |
+
+If a request has no `tag_ids`, the answer is `422`. If the body is not valid JSON, the answer is [`400`](overview.md#errors). In both cases, the tags do not change.
 
 The request example is in [Examples](#examples).
 
