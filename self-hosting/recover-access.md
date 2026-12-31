@@ -64,7 +64,11 @@ CAUTION: A password in `--password` goes into the shell history. Use the prompt 
 - With other session drivers, each web session of the user ends at its next request, because the password changed.
 - With `--reset-two-factor`, it removes the two-factor secret and the recovery codes. The user can turn on two-factor authentication again in **Account > Security**.
 
-The command does not change the API tokens of the user. To stop the tokens, delete them in **Account > Developers**, or deactivate the user. Read [Accounts and registration](accounts-and-registration.md).
+The command revokes all the API tokens and the OAuth connections of the user. Create a new token for each integration in **Account > Developers**, and connect the MCP clients again.
+
+The "forgot password" form revokes them too. A password change in the account settings keeps them.
+
+The signed URL keys continue to work, because published images use them. To stop a key, revoke it in **Account > Developers**.
 
 ## Lost the owner account
 
