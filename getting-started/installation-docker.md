@@ -124,7 +124,7 @@ Read [Backups](../self-hosting/backups.md).
 
 A version tag (`v0.1.0` and later) publishes the image `ghcr.io/amedina068/snapsbrew` for `linux/amd64` and `linux/arm64`. The `latest` tag follows the newest version. To stay on one version, use an exact tag, for example `ghcr.io/amedina068/snapsbrew:0.1.0`.
 
-Before the first tag, build the image from a clone of the app repository:
+To use your own image, build it from a clone of the app repository:
 
 ```bash
 docker build -t ghcr.io/amedina068/snapsbrew .
