@@ -90,7 +90,7 @@ The output type, `image` or `pdf`, comes from the form. The render runs during t
 
 | Status | Cause |
 |---|---|
-| `404` | The form does not exist, the signature is wrong, or the owner of the form is deactivated. A form that does not exist returns `{"message": "No query results for model [App\\Models\\Form]."}`. |
+| `404` | The form does not exist, the signature is wrong, or the owner of the form is deactivated. A form that does not exist returns `{"message": "Not Found"}`. |
 | `422` | A collection form has no templates. The body is `{"message": "The form does not include any templates."}`. |
 | `429` | A limit for the IP address or for the form is full. Wait for the number of seconds in `Retry-After`. |
 

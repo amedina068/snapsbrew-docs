@@ -159,7 +159,7 @@ curl https://snapsbrew.example/api/v1/templates/141e8454-8aa1-420a-bd0b-18a85ba9
 | `published_version` | The version number that snaps and previews render. It is `null` until the first publish. |
 | `has_unpublished_edits` | `true` when the draft is not the same as the published version. A layer edit, a resize and an editor document edit set it. |
 
-`404` means that the template is not in your company. The body is `{"message": "No query results for model [App\\Models\\Template]."}`.
+`404` means that the template is not in your company. The body is `{"message": "Not Found"}`.
 
 ## Create a template
 

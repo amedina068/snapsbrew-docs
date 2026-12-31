@@ -116,7 +116,7 @@ The PHP exceptions are in the `Snapsbrew\Exceptions` namespace.
 These rules are the same in each library:
 
 - A token without the `api_requests` ability gets `403` on each call, with the message `Invalid ability provided.`
-- The message of a `404` can change, for example `No query results for model [...]`. Do not compare the text. Use the error class and the code.
+- The message of a `404` can change, for example `Not Found`. Do not compare the text. Use the error class and the code.
 - If `guides.platform` or `guides.purpose` gets a key that does not exist, the not-found error has `available`, the list of the valid keys.
 - A `422` from an editor document operation has a `code` and no field errors, for example `editor_operation_layer_not_found`.
 - If a render fails on the server, `POST /v1/snaps` and `POST /v1/snaps/batches` return `500` with the code `internal_error`. The message does not show the cause.
