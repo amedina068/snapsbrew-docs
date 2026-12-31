@@ -17,12 +17,12 @@ This page describes version 0.2.0 of each library, on the `main` branch of its r
 | Python | `amedina068/snapsbrew-python` | `snapsbrew` | Python 3.10, 3.11, 3.12, 3.13 and 3.14 |
 | Ruby | `amedina068/snapsbrew-ruby` | `snapsbrew` | Ruby 3.2, 3.3 and 3.4. Rails 7.2, 8.0 and 8.1 are optional. |
 
-The packages are not on npm, Packagist, PyPI or RubyGems yet. Version 0.2.0 has no release and no version tag. Install each package from its public git repository on GitHub.
+The packages are not on npm, Packagist, PyPI or RubyGems yet. Version 0.2.0 is the newest release, with the tag `v0.2.0`. Install each package from its public git repository on GitHub.
 
 | Language | Install from git |
 |---|---|
 | JavaScript and TypeScript | `npm install github:amedina068/snapsbrew-js` |
-| PHP | Add the VCS repository `https://github.com/amedina068/snapsbrew-php`, then run `composer require snapsbrew/snapsbrew-php:dev-main` |
+| PHP | Add the VCS repository `https://github.com/amedina068/snapsbrew-php`, then run `composer require snapsbrew/snapsbrew-php` |
 | Python | `pip install "git+https://github.com/amedina068/snapsbrew-python.git"` |
 | Ruby | `gem "snapsbrew", github: "amedina068/snapsbrew-ruby"` in the Gemfile, then `bundle install` |
 
@@ -405,13 +405,13 @@ Add the repository to the `composer.json` file of your project:
 }
 ```
 
-Then install the `main` branch:
+Then install the package. Composer gets the newest release tag:
 
 ```bash
-composer require snapsbrew/snapsbrew-php:dev-main
+composer require snapsbrew/snapsbrew-php
 ```
 
-The repository has no version tag. Without `:dev-main`, Composer looks for a stable version and finds none. If GitHub limits the API requests of Composer, give Composer a GitHub token:
+If GitHub limits the API requests of Composer, give Composer a GitHub token:
 
 ```bash
 composer config --global github-oauth.github.com <your-token>
