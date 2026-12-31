@@ -10,6 +10,31 @@ This page lists the changes to Snapsbrew that users can see. The newest date is 
 
 A version heading marks the day of a release. The changes in the dated entries below a version heading are part of that version. For developers, `CHANGELOG.md` in the [app repository](https://github.com/amedina068/snapsbrew/blob/main/CHANGELOG.md) lists the changes to the code for each version.
 
+## December 31, 2026: version 0.2.0
+
+The [GitHub release](https://github.com/amedina068/snapsbrew/releases/tag/v0.2.0) lists all the changes. The Docker image is `ghcr.io/amedina068/snapsbrew:0.2.0`. Before you update, make a backup and read [Upgrading](upgrading.md).
+
+- This version has security corrections. Update as soon as possible, and do the steps of the [GitHub release](https://github.com/amedina068/snapsbrew/releases/tag/v0.2.0).
+- Page screenshots open only public addresses. If you use Browserless or your own Chrome, read "The render proxy" in `deploy/README.md` of the app repository before you upgrade. The Docker image with its own Chromium needs no change.
+- A password reset revokes all the API tokens and the OAuth connections of the user. Create a new token for each integration after a reset. The signed URL keys continue to work.
+- A snap tells you when a variant names a layer that the template does not have. The answer is still `201`, with the warning `layer_not_found`.
+- The API refuses a broken JSON body with a `400`, and changes nothing. A request for the tags of a template needs the field `tag_ids`.
+- The API returns each page of the template list.
+- A batch keeps its empty items. A template create that fails saves nothing.
+- A form opens when a layer of its template has no type.
+- The template editor saves on an install at `http://localhost:8080`. Open the app only at the address of `APP_URL`.
+- The template editor saves the starter templates of the setup page. If it cannot save a template, the page says it before you start and offers a copy.
+- On SQLite, the public templates show their symbols and not codes such as `\u2726`.
+- The template editor keeps your text when you click another layer on the canvas. The weight, style, tracking and shadow of a layer are saved and appear in the image.
+- Each layer of the template editor has its own id and key. If a saved template has this fault, the editor corrects it when you open the template.
+- The **Font family** list of the template editor shows the font of the selected text layer.
+- A company owner can remove a user from **Account > Users**. A company always keeps an active owner.
+- The app deletes usage logs and activity logs older than 90 days. To keep them for a different time, set `SNAPSBREW_LOG_RETENTION_DAYS` before you upgrade.
+- The app deletes failed queue jobs older than 30 days. If you want to inspect or retry older failed jobs, do so before you upgrade.
+- The pages to recover a password have the look of the sign-in page.
+- The app is easier to read, and to use with a keyboard or a screen reader.
+- `snapsbrew:status` shows the version of the Docker image.
+
 ## November 25, 2026: version 0.1.0
 
 Version 0.1.0 is the first public release of Snapsbrew. The [GitHub release](https://github.com/amedina068/snapsbrew/releases/tag/v0.1.0) lists all the changes. The Docker image is `ghcr.io/amedina068/snapsbrew:0.1.0`. Read [Install with Docker](installation-docker.md).
