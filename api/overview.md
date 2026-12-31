@@ -141,14 +141,14 @@ Each endpoint with a bearer token can return `401`, `403` and `429`. The page of
 | `401` | The token is missing, wrong, revoked or belongs to a deactivated user. | `{"message": "Unauthenticated."}` |
 | `403` | The token has no `api_requests` ability. | `{"message": "Invalid ability provided."}` |
 | `403` | A policy refuses the action, for example a template write from an account that is not a `customer` or an `admin`. | `{"message": "This action is unauthorized."}` |
-| `404` | The record does not exist in your company. | `{"message": "No query results for model [App\\Models\\Template]."}` |
+| `404` | The record does not exist in your company. | `{"message": "Not Found"}` |
 | `409` | A conflict. See [Conflict codes](#conflict-codes). | `{"code": "..."}`, sometimes with a `message` |
 | `422` | A field failed validation. | `{"message": "...", "errors": {"field": ["..."]}}` |
 | `422` | The editor document refuses a `PATCH` operation. | `{"code": "editor_operation_..."}` |
 | `429` | A rate limit is full. | `{"message": "Too Many Attempts."}` |
 | `500` | `POST /v1/snaps` or `POST /v1/snaps/batches` failed on the server. | `{"message": "...", "code": "internal_error"}` |
 
-A `404` for a missing record names the model class. A missing template names `App\Models\Template`, and a missing screenshot names `App\Models\Screenshot`. A few endpoints use their own `404` message. For example, a missing batch returns `No batch with that id exists in your account.`
+A `404` for a missing record has the message `Not Found`. In version 0.1.0, this message names the model class instead. Do not compare the text of a message. A few endpoints use their own `404` message. For example, a missing batch returns `No batch with that id exists in your account.`
 
 A resource from another company returns `404`, the same as a resource that does not exist.
 

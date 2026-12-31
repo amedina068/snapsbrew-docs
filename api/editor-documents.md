@@ -31,7 +31,7 @@ The account must be a `customer` or an `admin` of the company of the template. T
 | `401` | The token is missing or wrong. The body is `{"message": "Unauthenticated."}`. |
 | `403` | The token has no `api_requests` ability. The body is `{"message": "Invalid ability provided."}`. |
 | `403` | The account cannot read or change templates of the company. The body is `{"message": "This action is unauthorized."}`. |
-| `404` | The template is not in your company. The body is `{"message": "No query results for model [App\\Models\\Template]."}`. |
+| `404` | The template is not in your company. The body is `{"message": "Not Found"}`. |
 | `429` | The `editor-document` limit or the `api` limit is full. Wait for the number of seconds in `Retry-After`. |
 
 ## Compare-and-swap writes

@@ -87,7 +87,7 @@ The request example is in [Examples](#examples). The response is the same `text/
 |---|---|
 | `401` | The token is missing or wrong. The body is `{"message": "Unauthenticated."}`. |
 | `403` | The token has no `api_requests` ability. The body is `{"message": "Invalid ability provided."}`. |
-| `404` | The template is not in your company. The body is `{"message": "No query results for model [App\\Models\\Template]."}`. |
+| `404` | The template is not in your company. The body is `{"message": "Not Found"}`. |
 | `422` | A field failed a rule, for example an `image_url` that is not public, or no `template_id`. |
 | `429` | The `preview` limit of 10 a minute is full. Wait for the time in `Retry-After`. |
 

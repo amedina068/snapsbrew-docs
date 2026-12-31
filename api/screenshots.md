@@ -100,7 +100,7 @@ curl https://snapsbrew.example/api/v1/screenshots/a1b2c3 \
 }
 ```
 
-`404` means that the screenshot is not in your company. The body is `{"message": "No query results for model [App\\Models\\Screenshot]."}`.
+`404` means that the screenshot is not in your company. The body is `{"message": "Not Found"}`.
 
 ## Create a screenshot
 

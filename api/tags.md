@@ -114,7 +114,7 @@ Replaces all tags of a template with the tags that you send. To remove all tags,
 
 | Status | Cause |
 |---|---|
-| `404` | The template is not in your company. The body is `{"message": "No query results for model [App\\Models\\Template]."}`. |
+| `404` | The template is not in your company. The body is `{"message": "Not Found"}`. |
 | `422` | A tag ID does not exist in your company. The message is under `errors.tag_ids.0`, with the index of the wrong ID. |
 
 The request example is in [Examples](#examples).
