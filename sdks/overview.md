@@ -8,7 +8,7 @@ order: 1
 
 Four client libraries call the [REST API](../api/overview.md) of an instance. They also sign [signed URLs](../api/signed-urls.md) and verify [webhooks](../api/overview.md#verify-the-signature). Each library needs the URL of your instance, because each instance serves its own API.
 
-This page describes version 0.2.0 of each library, on the `main` branch of its repository.
+This page describes the newest version of each library: 0.3.0 for JavaScript and TypeScript, 0.2.1 for Python, and 0.2.0 for PHP and Ruby.
 
 | Language | Repository | Package name | Runtime |
 |---|---|---|---|
@@ -17,7 +17,7 @@ This page describes version 0.2.0 of each library, on the `main` branch of its r
 | Python | `amedina068/snapsbrew-python` | `snapsbrew` | Python 3.10, 3.11, 3.12, 3.13 and 3.14 |
 | Ruby | `amedina068/snapsbrew-ruby` | `snapsbrew` | Ruby 3.2, 3.3 and 3.4. Rails 7.2, 8.0 and 8.1 are optional. |
 
-The packages are not on npm, Packagist, PyPI or RubyGems yet. Version 0.2.0 is the newest release, with the tag `v0.2.0`. Install each package from its public git repository on GitHub.
+The packages are not on npm, Packagist, PyPI or RubyGems yet. Each version has a tag, for example `v0.3.0`. Install each package from its public git repository on GitHub.
 
 | Language | Install from git |
 |---|---|
