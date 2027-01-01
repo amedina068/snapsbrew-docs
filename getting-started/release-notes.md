@@ -10,6 +10,13 @@ This page lists the changes to Snapsbrew that users can see. The newest date is 
 
 A version heading marks the day of a release. The changes in the dated entries below a version heading are part of that version. For developers, `CHANGELOG.md` in the [app repository](https://github.com/amedina068/snapsbrew/blob/main/CHANGELOG.md) lists the changes to the code for each version.
 
+## December 31, 2026: version 0.2.1
+
+The [GitHub release](https://github.com/amedina068/snapsbrew/releases/tag/v0.2.1) lists all the changes. The Docker image is `ghcr.io/amedina068/snapsbrew:0.2.1`. This version needs no change in the configuration.
+
+- **Publish** in the template editor saves your edits first. If the save fails, the editor does not publish and tells you why.
+- If your session ended, **Save** in the template editor says it and has a link to sign in in a new tab. The page keeps your work, and the next save works.
+
 ## December 31, 2026: version 0.2.0
 
 The [GitHub release](https://github.com/amedina068/snapsbrew/releases/tag/v0.2.0) lists all the changes. The Docker image is `ghcr.io/amedina068/snapsbrew:0.2.0`. Before you update, make a backup and read [Upgrading](upgrading.md).

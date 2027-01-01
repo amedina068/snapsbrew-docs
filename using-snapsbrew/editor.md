@@ -82,7 +82,7 @@ If a barcode layer has an invalid value, the **Save** button is disabled. Correc
 
 If you leave the editor with unsaved edits, the **Unsaved changes** dialog opens. You can save before you leave.
 
-A save changes only the draft. To make the draft render, publish it. Read [Templates](templates.md#draft-and-published-versions).
+A save changes only the draft. To make the draft render, publish it. **Publish** saves your edits first. Read [Templates](templates.md#draft-and-published-versions).
 
 ## Preflight
 
